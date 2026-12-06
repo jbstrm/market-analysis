@@ -13,5 +13,6 @@ developer_principal_ids = ["5bd55042-4ef1-47e1-b63c-7ab551696641"]
 # image_tag is normally passed by `make deploy-azure` / CI (git SHA).
 image_tag = "latest"
 
-watchlist = "DEMO-A,DEMO-B"
-benchmark = "DEMO-IDX"
+market_data_provider = "alphavantage" # API key from Key Vault secret market-data-api-key
+watchlist            = "SNDK,SPCX,MRVL,ASML,NVDA,ANT"
+benchmark            = "SPY"
