@@ -5,7 +5,7 @@ description = "Multi-agent stock analysis built on the Claude Agent SDK"
 requires-python = ">=3.11"
 dependencies = [
     "claude-agent-sdk>=0.2",
-    "stock-agents-kit",  # local package: packages/agentkit (install it first)
+    "market-analysis-kit",  # local package: packages/agentkit (install it first)
     # Analysis libraries available to the agent's Bash tool for ad-hoc calculations.
     "pandas>=2.2",
     "numpy>=1.26",

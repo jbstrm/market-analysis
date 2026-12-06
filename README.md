@@ -1,4 +1,4 @@
-# stock-agents
+# market-analysis
 
 A multi-agent stock analysis system built on the **Claude Agent SDK**. It runs on **Azure** today (Microsoft Foundry + Container Apps), can move to another cloud later, and **runs on your laptop** with the same code.
 

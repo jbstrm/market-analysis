@@ -2,9 +2,9 @@
 
 REPORT_STORE_URL picks the backend by scheme:
     ./reports  or  file:///data/reports   -> local filesystem (no extra deps)
-    az://reports                          -> Azure Blob   (pip install 'stock-agents-kit[azure]')
-    s3://bucket/reports                   -> Amazon S3    (pip install 'stock-agents-kit[aws]')
-    gs://bucket/reports                   -> GCS          (pip install 'stock-agents-kit[gcp]')
+    az://reports                          -> Azure Blob   (pip install 'market-analysis-kit[azure]')
+    s3://bucket/reports                   -> Amazon S3    (pip install 'market-analysis-kit[aws]')
+    gs://bucket/reports                   -> GCS          (pip install 'market-analysis-kit[gcp]')
 
 Cloud credentials come from the platform's default chain (managed identity on Azure,
 IAM role on AWS, workload identity on GCP). Extra fsspec options can be passed as JSON
