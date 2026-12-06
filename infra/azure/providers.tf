@@ -21,7 +21,7 @@ terraform {
   #   resource_group_name  = "rg-tfstate"
   #   storage_account_name = "sttfstateXXXX"
   #   container_name       = "tfstate"
-  #   key                  = "stock-agents/dev.tfstate"
+  #   key                  = "market-analysis/dev.tfstate"
   #   use_azuread_auth     = true
   # }
 }
@@ -30,6 +30,10 @@ provider "azurerm" {
   features {}
   subscription_id     = var.subscription_id
   storage_use_azuread = true # storage account has shared keys disabled
+
+  # Registered on top of the provider's default set. A new subscription does not have
+  # Container Apps enabled, and creating the environment fails without it.
+  resource_providers_to_register = ["Microsoft.App"]
 }
 
 provider "azapi" {
