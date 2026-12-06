@@ -10,7 +10,10 @@ locals {
   name   = "${var.name_prefix}-${var.environment}"
   flat   = replace(local.name, "-", "")
   suffix = random_string.suffix.result
-  tags   = merge({ app = "stock-agents", environment = var.environment, managed_by = "terraform" }, var.tags)
+  # Storage account and Key Vault names: max 24 chars and globally unique. Shorten the
+  # name, never the random suffix: 2-char type + 17 + 5 = 24.
+  short = substr(local.flat, 0, 17)
+  tags  = merge({ app = "market-analysis", environment = var.environment, managed_by = "terraform" }, var.tags)
 }
 
 resource "azurerm_resource_group" "main" {
@@ -62,7 +65,7 @@ resource "azurerm_role_assignment" "acr_pull" {
 
 # ---------------------------------------------------------------- storage
 resource "azurerm_storage_account" "reports" {
-  name                            = substr("st${local.flat}${local.suffix}", 0, 24)
+  name                            = "st${local.short}${local.suffix}"
   location                        = azurerm_resource_group.main.location
   resource_group_name             = azurerm_resource_group.main.name
   account_tier                    = "Standard"
@@ -98,7 +101,7 @@ resource "azurerm_role_assignment" "reports_reader_devs" {
 
 # ---------------------------------------------------------------- secrets
 resource "azurerm_key_vault" "main" {
-  name                       = substr("kv-${local.flat}-${local.suffix}", 0, 24)
+  name                       = "kv${local.short}${local.suffix}"
   location                   = azurerm_resource_group.main.location
   resource_group_name        = azurerm_resource_group.main.name
   tenant_id                  = data.azurerm_client_config.current.tenant_id

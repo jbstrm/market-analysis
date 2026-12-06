@@ -16,7 +16,7 @@ variable "environment" {
 
 variable "name_prefix" {
   type    = string
-  default = "stockagents"
+  default = "marketanalysis"
 }
 
 # ---------------------------------------------------------------------------
