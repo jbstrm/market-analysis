@@ -112,6 +112,15 @@ resource "azurerm_key_vault" "main" {
   tags                       = local.tags
 }
 
+# Developers set vendor secrets (e.g. market-data-api-key) in the portal; RBAC vaults
+# do not let subscription Owners read or write secrets on their own.
+resource "azurerm_role_assignment" "kv_secrets_officer_devs" {
+  for_each             = toset(var.developer_principal_ids)
+  scope                = azurerm_key_vault.main.id
+  role_definition_name = "Key Vault Secrets Officer"
+  principal_id         = each.value
+}
+
 resource "azurerm_role_assignment" "kv_reader" {
   scope                = azurerm_key_vault.main.id
   role_definition_name = "Key Vault Secrets User"

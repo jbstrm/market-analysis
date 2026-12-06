@@ -26,6 +26,13 @@ resource "azurerm_container_app_environment" "main" {
   resource_group_name        = azurerm_resource_group.main.name
   log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
   tags                       = local.tags
+
+  # Azure adds this serverless profile to every new environment; declaring it stops
+  # Terraform from trying to remove it on each apply.
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
 }
 
 # ---------------------------------------------------------------- MCP: market data
@@ -35,6 +42,7 @@ resource "azurerm_container_app" "market_data" {
   container_app_environment_id = azurerm_container_app_environment.main.id
   resource_group_name          = azurerm_resource_group.main.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
   tags                         = local.tags
 
   identity {
@@ -124,6 +132,7 @@ resource "azurerm_container_app" "filings" {
   container_app_environment_id = azurerm_container_app_environment.main.id
   resource_group_name          = azurerm_resource_group.main.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
   tags                         = local.tags
 
   identity {
@@ -184,6 +193,7 @@ resource "azurerm_container_app_job" "stock_analyst" {
   resource_group_name          = azurerm_resource_group.main.name
   container_app_environment_id = azurerm_container_app_environment.main.id
   replica_timeout_in_seconds   = 3600
+  workload_profile_name        = "Consumption"
   replica_retry_limit          = 0 # a failed run should alert, not silently re-spend
   tags                         = local.tags
 
