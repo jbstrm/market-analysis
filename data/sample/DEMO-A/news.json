@@ -1,0 +1,30 @@
+[
+  {
+    "published": "2026-11-24T07:30:00Z",
+    "title": "Demo Analytics wins multi-year public-sector contract",
+    "source": "Synthetic Newswire",
+    "url": "https://example.invalid/demo-a/0",
+    "summary": "Contract covers analytics platform licences across several agencies."
+  },
+  {
+    "published": "2026-11-10T07:30:00Z",
+    "title": "Demo Analytics announces share buyback programme",
+    "source": "Synthetic Newswire",
+    "url": "https://example.invalid/demo-a/1",
+    "summary": "Board authorises repurchases of up to 2% of shares over twelve months."
+  },
+  {
+    "published": "2026-10-28T07:30:00Z",
+    "title": "Demo Analytics Q3: revenue growth slows, margins expand",
+    "source": "Synthetic Newswire",
+    "url": "https://example.invalid/demo-a/2",
+    "summary": "Quarterly revenue growth decelerated while operating margin improved; guidance unchanged."
+  },
+  {
+    "published": "2026-10-02T07:30:00Z",
+    "title": "CFO to step down at year end",
+    "source": "Synthetic Newswire",
+    "url": "https://example.invalid/demo-a/3",
+    "summary": "Company has started a search for a successor."
+  }
+]

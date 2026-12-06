@@ -1,0 +1,19 @@
+[project]
+name = "stock-agents-kit"
+version = "0.1.0"
+description = "Cloud-agnostic plumbing shared by agents and MCP servers: config, storage, grounding checks."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Object storage backends. Install only what the target environment needs.
+azure = ["fsspec>=2024.6", "adlfs>=2024.7", "azure-identity>=1.17"]
+aws = ["fsspec>=2024.6", "s3fs>=2024.6"]
+gcp = ["fsspec>=2024.6", "gcsfs>=2024.6"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

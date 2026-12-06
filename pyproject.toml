@@ -1,0 +1,15 @@
+# Repo-level tooling config only. Each component has its own pyproject.toml and image.
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["infra"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agentkit", "market_data", "filings", "stock_analyst", "scoring", "conftest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

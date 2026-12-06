@@ -1,0 +1,23 @@
+[project]
+name = "market-data-mcp"
+version = "0.1.0"
+description = "Read-only market data + deterministic analytics, exposed over MCP"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0",
+    "pandas>=2.2",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+http = ["httpx>=0.27"]
+
+[project.scripts]
+market-data-mcp = "market_data.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

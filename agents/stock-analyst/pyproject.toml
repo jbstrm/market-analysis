@@ -1,0 +1,25 @@
+[project]
+name = "stock-analyst"
+version = "0.1.0"
+description = "Multi-agent stock analysis built on the Claude Agent SDK"
+requires-python = ">=3.11"
+dependencies = [
+    "claude-agent-sdk>=0.2",
+    "stock-agents-kit",  # local package: packages/agentkit (install it first)
+    # Analysis libraries available to the agent's Bash tool for ad-hoc calculations.
+    "pandas>=2.2",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+stock-analyst = "stock_analyst.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stock_analyst = ["prompts/*.md"]

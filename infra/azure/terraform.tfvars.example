@@ -1,0 +1,17 @@
+subscription_id          = "00000000-0000-0000-0000-000000000000"
+location                 = "swedencentral"
+environment              = "dev"
+claude_organization_name = "Your Company AB" # legal entity; sent to Anthropic as modelProviderData
+claude_country_code      = "SE"
+claude_industry          = "finance"
+sec_user_agent           = "Your Company AB research@yourcompany.example"
+
+# Your own Entra object ID (az ad signed-in-user show --query id -o tsv), so you can
+# run the agent locally against Foundry and read reports.
+developer_principal_ids = []
+
+# image_tag is normally passed by `make deploy-azure` / CI (git SHA).
+image_tag = "latest"
+
+watchlist = "DEMO-A,DEMO-B"
+benchmark = "DEMO-IDX"

@@ -1,0 +1,42 @@
+# Full stack on your laptop, same images as the cloud.
+#
+#   cp config/local.env.example config/local.env      # then fill in ONE Claude provider
+#   docker compose up -d market-data filings
+#   docker compose run --rm stock-analyst DEMO-A       # or: --watchlist
+#   docker compose --profile observability up -d otel  # optional: Grafana on http://localhost:3000
+
+services:
+  market-data:
+    build: { context: ., dockerfile: mcp-servers/market-data/Dockerfile }
+    env_file: [{ path: config/local.env, required: false }]
+    environment:
+      MCP_ALLOWED_HOSTS: "market-data,market-data:*,localhost:*,127.0.0.1:*"
+    ports: ["8001:8000"]   # handy for poking at it with an MCP inspector
+
+  filings:
+    build: { context: ., dockerfile: mcp-servers/filings/Dockerfile }
+    env_file: [{ path: config/local.env, required: false }]
+    environment:
+      MCP_ALLOWED_HOSTS: "filings,filings:*,localhost:*,127.0.0.1:*"
+    ports: ["8002:8000"]
+
+  stock-analyst:
+    build:
+      context: .
+      dockerfile: agents/stock-analyst/Dockerfile
+      args: { STORAGE_EXTRAS: "" }   # local filesystem only; cloud images use azure/aws/gcp
+    env_file: [{ path: config/local.env, required: false }]
+    environment:
+      MARKET_MCP_URL: http://market-data:8000/mcp
+      FILINGS_MCP_URL: http://filings:8000/mcp
+      REPORT_STORE_URL: /reports
+    volumes:
+      - ./reports:/reports
+    depends_on:
+      market-data: { condition: service_healthy }
+      filings: { condition: service_healthy }
+
+  otel:
+    profiles: [observability]
+    image: grafana/otel-lgtm:latest   # OTLP receiver + Grafana/Loki/Prometheus/Tempo in one container
+    ports: ["3000:3000", "4317:4317", "4318:4318"]

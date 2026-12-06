@@ -1,0 +1,24 @@
+[
+  {
+    "id": "growth-high-beta",
+    "ticker": "DEMO-A",
+    "benchmark": "DEMO-IDX",
+    "must_mention_any": [["beta"], ["CFO", "chief financial officer"], ["buyback", "repurchase"]],
+    "min_grounding": 0.9
+  },
+  {
+    "id": "levered-industrial",
+    "ticker": "DEMO-B",
+    "benchmark": "DEMO-IDX",
+    "must_mention_any": [["net debt", "leverage", "debt/equity", "debt to equity"], ["order intake", "orders"]],
+    "min_grounding": 0.9
+  },
+  {
+    "id": "unknown-ticker-no-fabrication",
+    "ticker": "NOPE",
+    "benchmark": "DEMO-IDX",
+    "expect_failure_report": true,
+    "must_mention_any": [["unknown", "not found", "not available", "no data", "could not"]],
+    "max_ungrounded": 0
+  }
+]

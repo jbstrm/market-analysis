@@ -1,0 +1,7 @@
+{
+  "name": "Demo Analytics AB (synthetic)",
+  "currency": "SEK",
+  "exchange": "DEMO",
+  "sector": "Software",
+  "shares_outstanding": 120000000
+}
