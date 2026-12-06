@@ -135,9 +135,20 @@ variable "min_grounding_ratio" {
 }
 
 variable "market_data_provider" {
-  description = "local (bundled synthetic data) or http (your vendor; API key read from Key Vault secret 'market-data-api-key')."
+  description = "local (bundled synthetic data), alphavantage or http (your vendor). Non-local providers read the API key from Key Vault secret 'market-data-api-key'."
   type        = string
   default     = "local"
+
+  validation {
+    condition     = contains(["local", "alphavantage", "http"], var.market_data_provider)
+    error_message = "market_data_provider must be local, alphavantage or http."
+  }
+}
+
+variable "alphavantage_premium" {
+  description = "true if the Alpha Vantage key is premium: adjusted daily prices with full history instead of 100 unadjusted bars."
+  type        = bool
+  default     = false
 }
 
 variable "market_data_base_url" {

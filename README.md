@@ -56,7 +56,7 @@ Requirements: Python 3.11+, and one way to reach Claude (Foundry, Anthropic API,
 
 ```bash
 make dev                                     # .venv with all components (editable)
-make test                                    # 44 offline tests, no Claude calls
+make test                                    # 57 offline tests, no Claude calls
 cp config/local.env.example config/local.env # pick ONE Claude provider block, fill it in
 make run-local TICKER=DEMO-A                 # MCP servers are spawned over stdio
 ```
@@ -109,7 +109,11 @@ Nothing in `agents/`, `mcp-servers/` or `packages/` changes. You would:
 
 ## 4. Plugging in real market data
 
-`MARKET_DATA_PROVIDER=local` serves the synthetic sample. For real data, implement `mcp-servers/market-data/src/market_data/providers/http_template.py` for your vendor (four methods: prices, profile, fundamentals, news), then set `MARKET_DATA_PROVIDER=http`, `MARKET_DATA_BASE_URL` and the key (in Azure: `az keyvault secret set --vault-name <kv> -n market-data-api-key --value ...`). Before choosing a vendor, check:
+`MARKET_DATA_PROVIDER=local` serves the synthetic sample.
+
+**Alpha Vantage** is built in: set `MARKET_DATA_PROVIDER=alphavantage` and `MARKET_DATA_API_KEY` (in Terraform: `market_data_provider = "alphavantage"`; the key comes from the same Key Vault secret). A free key allows 25 calls a day (about 7 per ticker) and gives only the last 100 **unadjusted** daily bars, so SMA-200, 1y return and the 52-week range stay empty and the source shows as `alphavantage:unadjusted-100d`. With a premium key, set `ALPHAVANTAGE_PREMIUM=true` (`alphavantage_premium = true`) to get adjusted prices with full history. EPS, and therefore P/E, is left empty, because Alpha Vantage's `reportedEPS` is often adjusted rather than diluted GAAP EPS. Fundamentals mostly cover US listings. Details are in `providers/alphavantage.py`.
+
+For another vendor, implement `mcp-servers/market-data/src/market_data/providers/http_template.py` for your vendor (four methods: prices, profile, fundamentals, news), then set `MARKET_DATA_PROVIDER=http`, `MARKET_DATA_BASE_URL` and the key (in Azure: `az keyvault secret set --vault-name <kv> -n market-data-api-key --value ...`). Before choosing a vendor, check:
 - coverage and symbol format for Nasdaq Stockholm / Nordic tickers
 - adjusted prices and IFRS quarterly fundamentals
 - **licence terms that allow feeding the data to an LLM and storing it in reports**
@@ -135,7 +139,7 @@ Cases (`evals/cases.json`) check structure, disclaimers, required topics, ground
 
 ## Verification status of this scaffold
 
-Verified in the build environment: 44 tests pass, ruff is clean, all four packages build as wheels and work when installed; both MCP servers run over stdio and HTTP; the Agent SDK connects to both and exposes the expected tools and subagents; the full run pipeline (hooks → report → grounding → storage → exit code) is tested with Claude replaced by a fake.
+Verified in the build environment: 57 tests pass, ruff is clean, all four packages build as wheels and work when installed; both MCP servers run over stdio and HTTP; the Agent SDK connects to both and exposes the expected tools and subagents; the full run pipeline (hooks → report → grounding → storage → exit code) is tested with Claude replaced by a fake.
 
 **Not yet run, so expect to do this on first use:** a live Claude call; `docker build`; `terraform validate/apply`. CI runs the first two checks on every PR. The Terraform follows the resource definitions in Microsoft's [Azure-Samples/claude](https://github.com/Azure-Samples/claude) starter kit for the Foundry/Claude parts.
 

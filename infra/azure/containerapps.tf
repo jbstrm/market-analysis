@@ -9,7 +9,7 @@ locals {
     filings       = "${local.registry}/filings:${var.image_tag}"
     stock_analyst = "${local.registry}/stock-analyst:${var.image_tag}"
   }
-  use_vendor_key = var.market_data_provider == "http"
+  use_vendor_key = var.market_data_provider != "local"
 
   # Deployment names double as model IDs (see foundry.tf); fall back to sonnet when a
   # family is not deployed so aliases still resolve to something that exists.
@@ -83,6 +83,13 @@ resource "azurerm_container_app" "market_data" {
       env {
         name  = "MARKET_DATA_PROVIDER"
         value = var.market_data_provider
+      }
+      dynamic "env" {
+        for_each = var.market_data_provider == "alphavantage" ? [1] : []
+        content {
+          name  = "ALPHAVANTAGE_PREMIUM"
+          value = tostring(var.alphavantage_premium)
+        }
       }
       dynamic "env" {
         for_each = var.market_data_base_url != "" ? [var.market_data_base_url] : []
