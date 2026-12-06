@@ -20,4 +20,8 @@ def provider_from_env() -> MarketDataProvider:
         from .http_template import HttpVendorProvider
 
         return HttpVendorProvider()
-    raise ProviderError(f"Unknown MARKET_DATA_PROVIDER={kind!r} (expected 'local' or 'http')")
+    if kind == "alphavantage":
+        from .alphavantage import AlphaVantageProvider
+
+        return AlphaVantageProvider()
+    raise ProviderError(f"Unknown MARKET_DATA_PROVIDER={kind!r} (expected 'local', 'alphavantage' or 'http')")
