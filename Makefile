@@ -57,5 +57,5 @@ deploy-azure: tf-init  ## bootstrap-safe: registry -> images -> everything else
 	done
 	$(TF) apply -var image_tag=$(TAG)
 
-run-job:        ## trigger the scheduled job now
+run-job:        ## start the analysis job now (the only way to run it when schedule_cron = "")
 	az containerapp job start -n stock-analyst -g $$($(TF) output -raw resource_group)

@@ -80,13 +80,13 @@ Prerequisites: Azure CLI, Terraform ≥ 1.6, a paid subscription eligible for Cl
 az login
 cp infra/azure/terraform.tfvars.example infra/azure/terraform.tfvars   # fill in; add your object ID
 make deploy-azure        # registry -> az acr build (3 images) -> everything else
-make run-job             # run the analysis now instead of waiting for the cron
+make run-job             # run the analysis now (or on a schedule: set schedule_cron)
 ```
 
 What you get (default region `swedencentral`, which hosts Opus, Sonnet and Haiku):
 - Foundry account with Claude deployments named after the model IDs, version-pinned (`NoAutoUpgrade`: upgrade deliberately after evals pass), Entra-only auth
 - User-assigned managed identity with least-privilege roles: `Cognitive Services User` (Foundry), `AcrPull`, `Storage Blob Data Contributor`, `Key Vault Secrets User`
-- Container Apps environment: `market-data` and `filings` (internal ingress only, scale to zero) and the `stock-analyst` **job** on a weekday cron
+- Container Apps environment: `market-data` and `filings` (internal ingress only, scale to zero) and the `stock-analyst` **job**, on a weekday cron by default (`schedule_cron = ""` makes it manual-only)
 - Blob container `reports` (versioned, shared keys disabled), Key Vault, Log Analytics + App Insights
 
 Check which Claude models your region offers before deploying:

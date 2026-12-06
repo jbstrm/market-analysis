@@ -108,7 +108,7 @@ variable "image_tag" {
 }
 
 variable "schedule_cron" {
-  description = "When the analysis job runs. Container Apps job cron is evaluated in UTC."
+  description = "When the analysis job runs (cron, evaluated in UTC). Empty string = no schedule; start runs manually with `make run-job`."
   type        = string
   default     = "0 6 * * 1-5" # 07:00 Stockholm (winter), weekdays
 }

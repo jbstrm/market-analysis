@@ -197,10 +197,22 @@ resource "azurerm_container_app_job" "stock_analyst" {
   replica_retry_limit          = 0 # a failed run should alert, not silently re-spend
   tags                         = local.tags
 
-  schedule_trigger_config {
-    cron_expression          = var.schedule_cron
-    parallelism              = 1
-    replica_completion_count = 1
+  dynamic "schedule_trigger_config" {
+    for_each = var.schedule_cron != "" ? [var.schedule_cron] : []
+    content {
+      cron_expression          = schedule_trigger_config.value
+      parallelism              = 1
+      replica_completion_count = 1
+    }
+  }
+
+  # No schedule: the job only runs when started (`make run-job`).
+  dynamic "manual_trigger_config" {
+    for_each = var.schedule_cron == "" ? [1] : []
+    content {
+      parallelism              = 1
+      replica_completion_count = 1
+    }
   }
 
   identity {

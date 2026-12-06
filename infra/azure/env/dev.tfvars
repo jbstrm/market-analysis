@@ -16,3 +16,4 @@ image_tag = "latest"
 market_data_provider = "alphavantage" # API key from Key Vault secret market-data-api-key
 watchlist            = "SNDK,SPCX,MRVL,ASML,NVDA,ANT"
 benchmark            = "SPY"
+schedule_cron        = "" # manual runs only: make run-job
